@@ -3,115 +3,521 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تسجيل الدخول - SkillHub</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>تسجيل الدخول — SkillHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
   <style>
-    .auth-wrap {
-      padding: 50px 0 70px;
+    :root {
+      --neu-bg: #edf1f7;
+      --neu-light: #ffffff;
+      --neu-shadow: #d1d9e6;
+      --neu-blue: #2563eb;
+      --red: #e4002b;
+      --text: #0f172a;
+      --muted: #64748b;
     }
-    .auth-box {
-      max-width: 460px;
-      margin: 0 auto;
-      background: var(--white);
-      border-radius: 14px;
-      padding: 28px;
-      border: 1px solid var(--border);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, sans-serif;
     }
-    .auth-box h1 {
-      font-size: 1.5rem;
-      font-weight: 900;
-      margin-bottom: 8px;
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.92), transparent 28%),
+        radial-gradient(circle at 88% 85%, rgba(209, 217, 230, 0.88), transparent 34%),
+        var(--neu-bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
     }
-    .auth-box p {
+
+    .neu-decor-circle {
+      position: fixed;
+      border-radius: 50%;
+      background: var(--neu-bg);
+      box-shadow: 12px 12px 24px var(--neu-shadow), -12px -12px 24px var(--neu-light);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .neu-circle-1 {
+      width: 140px;
+      height: 140px;
+      top: 4%;
+      left: 6%;
+    }
+
+    .neu-circle-2 {
+      width: 170px;
+      height: 170px;
+      bottom: 5%;
+      right: 5%;
+    }
+
+    .neu-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 395px;
+      background: var(--neu-bg);
+      border-radius: 28px;
+      padding: 32px 26px 28px;
+      box-shadow: 18px 18px 36px var(--neu-shadow), -18px -18px 36px var(--neu-light);
+      text-align: center;
+    }
+
+    .neu-back-link {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      background: var(--neu-bg);
       color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 5px 5px 10px var(--neu-shadow), -5px -5px 10px var(--neu-light);
+    }
+
+    .neu-back-link:active {
+      box-shadow: inset 3px 3px 6px var(--neu-shadow), inset -3px -3px 6px var(--neu-light);
+    }
+
+    .neu-lock-badge {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--neu-bg);
+      box-shadow: 8px 8px 16px var(--neu-shadow), -8px -8px 16px var(--neu-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neu-blue);
+    }
+
+    .neu-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .neu-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .neu-input-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .neu-input {
+      width: 100%;
+      background: var(--neu-bg);
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
       font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      box-shadow: inset 6px 6px 12px var(--neu-shadow), inset -6px -6px 12px var(--neu-light);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .neu-input-wrap.has-eye .neu-input {
+      padding-left: 44px;
+    }
+
+    .neu-input::placeholder {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .neu-input:focus {
+      box-shadow: inset 7px 7px 14px var(--neu-shadow), inset -7px -7px 14px var(--neu-light), 0 0 0 2px rgba(37, 99, 235, 0.22);
+    }
+
+    .neu-eye-btn {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .neu-eye-btn:hover {
+      color: var(--neu-blue);
+    }
+
+    .neu-options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+      flex-wrap: wrap;
+    }
+
+    .neu-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .neu-check input {
+      accent-color: var(--neu-blue);
+      cursor: pointer;
+    }
+
+    .neu-link-action {
+      background: none;
+      border: none;
+      color: var(--neu-blue);
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .neu-link-action:hover {
+      text-decoration: underline;
+    }
+
+    .neu-submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      background: var(--neu-bg);
+      color: var(--neu-blue);
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 7px 7px 15px var(--neu-shadow), -7px -7px 15px var(--neu-light);
+      transition: all 0.18s ease;
+    }
+
+    .neu-submit-btn:hover {
+      color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .neu-submit-btn:active {
+      box-shadow: inset 5px 5px 10px var(--neu-shadow), inset -5px -5px 10px var(--neu-light);
+      transform: translateY(0);
+    }
+
+    .neu-footer-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .neu-plus-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--neu-bg);
+      color: var(--neu-blue);
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 5px 5px 10px var(--neu-shadow), -5px -5px 10px var(--neu-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .neu-plus-circle:active {
+      box-shadow: inset 3px 3px 6px var(--neu-shadow), inset -3px -3px 6px var(--neu-light);
+    }
+
+    .neu-error {
+      background: rgba(228, 0, 43, 0.09);
+      color: var(--red);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .active-session-bar {
+      background: var(--neu-bg);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      box-shadow: inset 4px 4px 8px var(--neu-shadow), inset -4px -4px 8px var(--neu-light);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #334155;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .active-session-bar.show {
+      display: flex;
+    }
+
+    .mini-logout {
+      border: none;
+      background: transparent;
+      color: var(--red);
+      font-weight: 900;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 520px) {
+      .neu-card {
+        padding: 26px 20px 24px;
+        border-radius: 22px;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="neu-decor-circle neu-circle-1"></div>
+  <div class="neu-decor-circle neu-circle-2"></div>
 
-  <header class="top-header">
-    <div class="container header-row">
-      <div class="brand-group">
-        <a href="index.html" class="brand-logo">
-          <span class="brand-bars"><i></i><i></i><i></i></span>
-          <span>SkillHub</span>
-        </a>
-      </div>
+  <div class="neu-card">
+    <a href="index.html" class="neu-back-link">الرئيسية</a>
+
+    <div class="neu-lock-badge">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9V7z"/>
+      </svg>
     </div>
-  </header>
 
-  <div class="dark-strip">
-    <div class="container dark-strip-inner">
-      <span>تسجيل الدخول بالاسم والكود مطلوب للوصول إلى المنصة</span>
+    <h1 class="neu-title" id="authTitle">مرحباً بك</h1>
+    <p class="neu-subtitle" id="authSubtitle">سجل دخولك لمتابعة رحلتك في SkillHub</p>
+
+    <div class="active-session-bar" id="sessionBar">
+      <span id="sessionLabel"></span>
+      <button type="button" class="mini-logout" onclick="logoutSession()">خروج</button>
+    </div>
+
+    <div class="neu-error" id="authError"></div>
+
+    <form id="authPageForm" onsubmit="handleAuthSubmit(event)">
+      <div class="neu-input-wrap" id="nameWrap" style="display: none;">
+        <input type="text" class="neu-input" id="fullName" placeholder="الاسم الكامل">
+      </div>
+
+      <div class="neu-input-wrap">
+        <input type="email" class="neu-input" id="emailInput" required placeholder="البريد الإلكتروني">
+      </div>
+
+      <div class="neu-input-wrap has-eye">
+        <input type="password" class="neu-input" id="passwordInput" minlength="6" required placeholder="كلمة المرور">
+        <button type="button" class="neu-eye-btn" onclick="toggleEye('passwordInput')" title="إظهار / إخفاء كلمة المرور">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="neu-input-wrap has-eye" id="confirmWrap" style="display: none;">
+        <input type="password" class="neu-input" id="confirmPasswordInput" minlength="6" placeholder="تأكيد كلمة المرور">
+        <button type="button" class="neu-eye-btn" onclick="toggleEye('confirmPasswordInput')" title="إظهار / إخفاء كلمة المرور">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="neu-options-row">
+        <label class="neu-check">
+          <input type="checkbox" id="rememberMe" checked>
+          <span>تذكرني</span>
+        </label>
+        <button type="button" class="neu-link-action" onclick="showResetInfo()">نسيت كلمة المرور؟</button>
+      </div>
+
+      <button type="submit" class="neu-submit-btn" id="submitBtn">تسجيل الدخول</button>
+    </form>
+
+    <div class="neu-footer-row">
+      <span id="switchText">ليس لديك حساب؟</span>
+      <button type="button" class="neu-plus-circle" onclick="toggleMode()" title="إنشاء حساب جديد / تسجيل الدخول">+</button>
     </div>
   </div>
 
-  <main class="auth-wrap">
-    <div class="container">
-      <div class="auth-box">
-        <h1>تسجيل الدخول</h1>
-        <p>أدخل اسمك وكود الدخول الخاص بك للمتابعة.</p>
-
-        <div class="error-msg" id="authErrorMsg"></div>
-
-        <form onsubmit="submitMandatoryAuth(event)">
-          <div class="input-group">
-            <label for="authUserName">الاسم</label>
-            <input type="text" id="authUserName" required placeholder="اكتب اسمك">
-          </div>
-
-          <div class="input-group">
-            <label for="authUserCode">الكود</label>
-            <input type="password" id="authUserCode" required placeholder="اكتب كود الدخول">
-          </div>
-
-          <button type="submit" class="btn btn-red" style="width: 100%;">دخول</button>
-        </form>
-      </div>
-    </div>
-  </main>
-
-  <script src="js/data.js"></script>
   <script>
-    function submitMandatoryAuth(e) {
-      e.preventDefault();
-      const name = document.getElementById('authUserName').value.trim();
-      const code = document.getElementById('authUserCode').value.trim();
-      const errEl = document.getElementById('authErrorMsg');
+    if (!localStorage.getItem('skillhub_users')) {
+      localStorage.setItem('skillhub_users', JSON.stringify([]));
+    }
 
-      if (!name || !code) {
-        errEl.textContent = 'يجب إدخال الاسم والكود معاً.';
-        errEl.style.display = 'block';
-        return;
+    let mode = 'login';
+
+    async function hashPassword(password) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(password);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function toggleEye(id) {
+      const el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      document.getElementById('authError').style.display = 'none';
+      const isReg = mode === 'register';
+      document.getElementById('authTitle').textContent = isReg ? 'حساب جديد' : 'مرحباً بك';
+      document.getElementById('authSubtitle').textContent = isReg
+        ? 'أنشئ حسابك الجديد للبدء في SkillHub'
+        : 'سجل دخولك لمتابعة رحلتك في SkillHub';
+      document.getElementById('nameWrap').style.display = isReg ? 'block' : 'none';
+      document.getElementById('confirmWrap').style.display = isReg ? 'block' : 'none';
+      document.getElementById('fullName').required = isReg;
+      document.getElementById('confirmPasswordInput').required = isReg;
+      document.getElementById('submitBtn').textContent = isReg ? 'إنشاء الحساب' : 'تسجيل الدخول';
+      document.getElementById('switchText').textContent = isReg ? 'لديك حساب بالفعل؟' : 'ليس لديك حساب؟';
+    }
+
+    function toggleMode() {
+      setMode(mode === 'login' ? 'register' : 'login');
+    }
+
+    function showResetInfo() {
+      const err = document.getElementById('authError');
+      err.textContent = 'إذا نسيت كلمة المرور في هذا المتصفح، يمكنك إنشاء حساب جديد ببريد آخر أو مسح بيانات التخزين المحلي.';
+      err.style.display = 'block';
+    }
+
+    function refreshSessionBar() {
+      const sess = JSON.parse(localStorage.getItem('skillhub_session')) || JSON.parse(sessionStorage.getItem('skillhub_session'));
+      const bar = document.getElementById('sessionBar');
+      const label = document.getElementById('sessionLabel');
+      if (sess && sess.name) {
+        label.textContent = 'مسجل حالياً: ' + sess.name;
+        bar.classList.add('show');
+      } else {
+        bar.classList.remove('show');
+      }
+    }
+
+    function logoutSession() {
+      localStorage.removeItem('skillhub_session');
+      sessionStorage.removeItem('skillhub_session');
+      refreshSessionBar();
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const err = document.getElementById('authError');
+      err.style.display = 'none';
+
+      const email = document.getElementById('emailInput').value.trim().toLowerCase();
+      const password = document.getElementById('passwordInput').value;
+      const remember = document.getElementById('rememberMe').checked;
+      const users = JSON.parse(localStorage.getItem('skillhub_users')) || [];
+      const passHash = await hashPassword(password);
+
+      if (remember) {
+        localStorage.setItem('skillhub_remembered_email', email);
+      } else {
+        localStorage.removeItem('skillhub_remembered_email');
       }
 
-      const users = JSON.parse(localStorage.getItem('skillhub_users')) || [];
-      const existingByName = users.find(u => u.name.toLowerCase() === name.toLowerCase());
+      if (mode === 'register') {
+        const name = document.getElementById('fullName').value.trim();
+        const confirmPass = document.getElementById('confirmPasswordInput').value;
 
-      if (existingByName) {
-        if (existingByName.code !== code) {
-          errEl.textContent = 'الكود غير صحيح لهذا الاسم.';
-          errEl.style.display = 'block';
+        if (!name) {
+          err.textContent = 'يرجى إدخال الاسم الكامل.';
+          err.style.display = 'block';
           return;
         }
-        localStorage.setItem('skillhub_currentUser', JSON.stringify(existingByName));
-        window.location.href = 'index.html';
-        return;
-      }
+        if (password !== confirmPass) {
+          err.textContent = 'كلمتا المرور غير متطابقتين.';
+          err.style.display = 'block';
+          return;
+        }
+        if (users.some(u => u.email === email)) {
+          err.textContent = 'هذا البريد الإلكتروني مسجل مسبقاً.';
+          err.style.display = 'block';
+          return;
+        }
 
-      const newUser = {
-        id: 'u_' + Date.now(),
-        name,
-        code
-      };
-      users.push(newUser);
-      localStorage.setItem('skillhub_users', JSON.stringify(users));
-      localStorage.setItem('skillhub_currentUser', JSON.stringify(newUser));
-      window.location.href = 'index.html';
+        const newUser = {
+          id: 'u_' + Date.now(),
+          name,
+          email,
+          passHash,
+          createdAt: Date.now()
+        };
+        users.push(newUser);
+        localStorage.setItem('skillhub_users', JSON.stringify(users));
+
+        const payload = JSON.stringify({ id: newUser.id, name: newUser.name, email: newUser.email });
+        if (remember) localStorage.setItem('skillhub_session', payload);
+        else sessionStorage.setItem('skillhub_session', payload);
+
+        window.location.href = 'index.html';
+      } else {
+        const found = users.find(u => u.email === email);
+        if (!found || found.passHash !== passHash) {
+          err.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+          err.style.display = 'block';
+          return;
+        }
+
+        const payload = JSON.stringify({ id: found.id, name: found.name, email: found.email });
+        if (remember) localStorage.setItem('skillhub_session', payload);
+        else sessionStorage.setItem('skillhub_session', payload);
+
+        window.location.href = 'index.html';
+      }
     }
+
+    const savedEmail = localStorage.getItem('skillhub_remembered_email');
+    if (savedEmail) {
+      document.getElementById('emailInput').value = savedEmail;
+    }
+    refreshSessionBar();
   </script>
 </body>
 </html>

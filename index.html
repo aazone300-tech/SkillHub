@@ -3,30 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SkillHub - منصة الخدمات والتوظيف</title>
+  <title>SkillHub — منصة الخدمات والتوظيف</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --red: #e4002b;
-      --red-glow: rgba(228, 0, 43, 0.35);
-      --red-dark: #b30021;
-      --black: #111113;
-      --surface-dark: #232326;
-      --bg-light: #f6f4f1;
+      --red-dark: #b60022;
+      --red-glow: rgba(228, 0, 43, 0.28);
+      --black: #111114;
+      --bg: #f5f3ef;
       --white: #ffffff;
-      --text: #161618;
-      --muted: #5f5f66;
-      --border: #e5e5ea;
+      --text: #151518;
+      --muted: #5b5b63;
+      --border: #e4e4e7;
+      --trust-bg: #ecfdf5;
+      --trust-text: #047857;
+      --trust-border: #a7f3d0;
       --radius: 14px;
+
+      /* ستايل النيومورفيزم الخاص بنافذة تسجيل الدخول */
+      --neu-bg: #edf1f7;
+      --neu-light: #ffffff;
+      --neu-shadow: #d1d9e6;
+      --neu-blue: #2563eb;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      font-family: 'Cairo', system-ui, sans-serif;
     }
 
     html {
@@ -34,7 +42,7 @@
     }
 
     body {
-      background-color: var(--bg-light);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
@@ -43,208 +51,175 @@
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
       width: 100%;
     }
 
-    /* الهيدر العلوي الأبيض */
-    .top-header {
+    /* الهيدر */
+    .header {
       background: var(--white);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 80;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      z-index: 90;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
     }
 
-    .header-row {
+    .header-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      min-height: 74px;
+      min-height: 72px;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.55rem;
+      color: var(--text);
+    }
+
+    .logo-bars {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .logo-bars i {
+      display: block;
+      width: 6px;
+      height: 25px;
+      background: var(--red);
+      border-radius: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
       gap: 16px;
       flex-wrap: wrap;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      flex-wrap: wrap;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 1.6rem;
-      color: var(--text);
-      letter-spacing: -0.5px;
-    }
-
-    .brand-bars {
-      display: inline-flex;
-      gap: 4px;
-    }
-
-    .brand-bars i {
-      display: block;
-      width: 6px;
-      height: 26px;
-      background: var(--red);
-      border-radius: 3px;
-      transition: transform 0.25s ease;
-    }
-
-    .brand-logo:hover .brand-bars i:nth-child(2) {
-      transform: scaleY(1.2);
-    }
-
-    .main-nav {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    .main-nav a,
-    .main-nav button.nav-link-btn {
+    .nav-links a,
+    .nav-links button.nav-btn {
       background: none;
       border: none;
       color: var(--text);
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       cursor: pointer;
       padding: 6px 4px;
-      position: relative;
       transition: color 0.2s;
     }
 
-    .main-nav a::after,
-    .main-nav button.nav-link-btn::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 0;
-      height: 3px;
-      background: var(--red);
-      border-radius: 2px;
-      transition: width 0.25s ease;
-    }
-
-    .main-nav a:hover,
-    .main-nav button.nav-link-btn:hover {
+    .nav-links a:hover,
+    .nav-links button.nav-btn:hover {
       color: var(--red);
     }
 
-    .main-nav a:hover::after,
-    .main-nav button.nav-link-btn:hover::after {
-      width: 100%;
-    }
-
-    .header-right {
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-
-    .user-badge {
-      background: #fff0f3;
-      color: var(--red);
-      border: 1px solid #ffccd5;
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* الشريط الأسود التفاعلي */
-    .black-strip {
-      background: var(--black);
-      color: var(--white);
-      padding: 15px 0;
-      border-bottom: 3px solid var(--red);
-    }
-
-    .black-strip-inner {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 18px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .black-strip span {
+    .user-chip {
+      background: #fff0f3;
+      color: var(--red);
+      border: 1px solid #ffccd5;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
       font-weight: 800;
-      font-size: 0.96rem;
-      color: #e4e4e7;
     }
 
-    .pill-switch {
+    /* الشريط الأسود */
+    .top-strip {
+      background: var(--black);
+      color: var(--white);
+      padding: 13px 0;
+      border-bottom: 3px solid var(--red);
+    }
+
+    .top-strip-inner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .top-strip span {
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .pill-group {
       display: inline-flex;
-      background: #27272a;
+      background: #242429;
       padding: 4px;
       border-radius: 999px;
       gap: 4px;
     }
 
-    .pill-btn {
+    .pill {
       border: none;
       background: transparent;
       color: #d4d4d8;
-      padding: 8px 22px;
+      padding: 7px 18px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: 0.2s;
     }
 
-    .pill-btn.active {
+    .pill.active {
       background: var(--red);
       color: var(--white);
-      box-shadow: 0 4px 12px var(--red-glow);
     }
 
-    /* الأزرار الحيوية */
+    /* الأزرار */
     .btn {
       border: none;
       border-radius: 999px;
-      padding: 10px 24px;
+      padding: 10px 20px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      gap: 6px;
+      transition: all 0.2s ease;
     }
 
     .btn-red {
-      background: linear-gradient(135deg, #f0002d, #c80025);
+      background: linear-gradient(135deg, #ff002f, #ff0230);
       color: var(--white);
       box-shadow: 0 4px 14px var(--red-glow);
     }
 
     .btn-red:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px var(--red-glow);
       filter: brightness(1.06);
-    }
-
-    .btn-red:active {
-      transform: translateY(0);
     }
 
     .btn-outline {
@@ -258,80 +233,110 @@
       color: var(--white);
     }
 
-    /* قسم البحث */
-    .search-section {
-      padding: 32px 0 8px;
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.82rem;
     }
 
-    .search-bar {
-      max-width: 700px;
-      margin: 0 auto;
-      display: flex;
+    /* البحث والفلاتر */
+    .filters-section {
+      padding: 24px 0 6px;
+    }
+
+    .filters-card {
       background: var(--white);
-      border: 2px solid var(--border);
-      border-radius: 999px;
-      padding: 6px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-      transition: border-color 0.25s, box-shadow 0.25s;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
     }
 
-    .search-bar:focus-within {
-      border-color: var(--red);
-      box-shadow: 0 8px 28px rgba(228, 0, 43, 0.12);
-    }
-
-    .search-bar input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 10px 20px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text);
-      outline: none;
-    }
-
-    /* الأقسام الداكنة مع البطاقات البيضاء (نفس هوية الصورة) */
-    .dark-band {
-      background: radial-gradient(circle at top center, #36363a 0%, #242427 100%);
-      color: var(--white);
-      padding: 48px 0;
-      margin-top: 28px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .band-top {
+    .search-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 28px;
+      gap: 10px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
-    .band-top h2 {
-      font-size: 1.65rem;
+    .search-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .search-row input:focus {
+      border-color: var(--red);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .filter-grid select,
+    .filter-grid input {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+    }
+
+    .filter-grid select:focus,
+    .filter-grid input:focus {
+      border-color: var(--red);
+    }
+
+    /* الأقسام الداكنة */
+    .dark-band {
+      background: radial-gradient(circle at top center, #343439 0%, #202024 100%);
+      color: var(--white);
+      padding: 44px 0;
+      margin-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .band-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .band-head h2 {
+      font-size: 1.5rem;
       font-weight: 900;
-      letter-spacing: -0.3px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .band-top h2::before {
+    .band-head h2::before {
       content: '';
-      display: inline-block;
-      width: 8px;
-      height: 26px;
+      width: 7px;
+      height: 24px;
       background: var(--red);
       border-radius: 4px;
+      display: inline-block;
     }
 
-    /* شبكة البطاقات */
+    /* البطاقات الجذابة */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
     }
 
     .card {
@@ -342,45 +347,62 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.42);
     }
 
-    .card-img {
+    .card-cover {
       width: 100%;
-      height: 185px;
+      height: 170px;
       object-fit: cover;
-      background: #e4e4e7;
+      display: block;
       border-bottom: 2px solid var(--red);
+      background: #18181b;
     }
 
     .card-body {
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       flex: 1;
       justify-content: space-between;
     }
 
-    .card-tag {
-      display: inline-block;
+    .badges-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
       background: #fff0f3;
       color: var(--red);
       font-size: 0.78rem;
       font-weight: 900;
       padding: 3px 10px;
       border-radius: 6px;
-      margin-bottom: 10px;
-      width: fit-content;
+    }
+
+    .trust-pill {
+      background: var(--trust-bg);
+      color: var(--trust-text);
+      border: 1px solid var(--trust-border);
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
     }
 
     .card-title {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 900;
       margin-bottom: 8px;
       color: var(--text);
@@ -389,180 +411,149 @@
     .card-meta {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.9rem;
+      gap: 5px;
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
 
     .card-meta strong {
       color: var(--text);
     }
 
-    .card-price {
-      font-weight: 900;
-      font-size: 1.05rem;
-      color: var(--red);
-      margin-bottom: 14px;
+    .rating-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
     }
 
-    .empty-box {
+    .stars-display {
+      color: #d97706;
+    }
+
+    .card-price {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .empty-msg {
       background: rgba(255, 255, 255, 0.06);
       border: 2px dashed rgba(255, 255, 255, 0.22);
-      color: #f4f4f5;
       border-radius: var(--radius);
-      padding: 40px 20px;
+      padding: 36px 20px;
       text-align: center;
-      grid-column: 1 / -1;
+      color: #f4f4f5;
       font-weight: 800;
-      font-size: 1.02rem;
+      grid-column: 1 / -1;
     }
 
-    /* الفوتر الداكن */
-    .site-footer {
-      background: #181615;
-      color: #d4d4d8;
-      padding: 50px 0 28px;
+    /* الفوتر */
+    .footer {
+      background: #161514;
+      color: #a1a1aa;
+      padding: 24px 0;
       margin-top: auto;
       border-top: 3px solid var(--red);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 30px;
-      margin-bottom: 34px;
-    }
-
-    .footer-col h4 {
-      color: var(--white);
-      font-size: 1rem;
-      font-weight: 900;
-      margin-bottom: 14px;
-    }
-
-    .footer-col ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 0.88rem;
+      text-align: center;
+      font-size: 0.86rem;
       font-weight: 700;
     }
 
-    .footer-col a {
-      color: #a1a1aa;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .footer-col a:hover {
-      color: var(--red);
-    }
-
-    .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #a1a1aa;
-    }
-
-    /* النوافذ المنبثقة (Modals) */
-    .modal-overlay {
+    /* النوافذ المنبثقة للخدمات والتوظيف والتقييم */
+    .modal {
       position: fixed;
       inset: 0;
-      background: rgba(10, 10, 12, 0.85);
-      backdrop-filter: blur(6px);
+      background: rgba(10, 10, 12, 0.84);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       z-index: 200;
-      animation: fadeIn 0.2s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .modal-overlay.active {
+    .modal.show {
       display: flex;
     }
 
-    .modal-card {
+    .modal-box {
       background: var(--white);
       color: var(--text);
       border-radius: 16px;
       width: 100%;
       max-width: 480px;
-      padding: 28px;
+      padding: 24px;
       max-height: 92vh;
       overflow-y: auto;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
       border-top: 5px solid var(--red);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
 
-    .modal-head {
+    .modal-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .modal-head h3 {
-      font-size: 1.3rem;
+    .modal-top h3 {
+      font-size: 1.2rem;
       font-weight: 900;
     }
 
     .close-btn {
       background: #f4f4f5;
       border: none;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       line-height: 1;
       cursor: pointer;
-      color: var(--text);
-      transition: background 0.2s;
     }
 
-    .close-btn:hover {
-      background: #e4e4e7;
+    .field {
+      margin-bottom: 13px;
     }
 
-    .input-group {
-      margin-bottom: 15px;
-    }
-
-    .input-group label {
+    .field label {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .input-group input,
-    .input-group select {
+    .field input,
+    .field select {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--text);
       outline: none;
-      transition: border-color 0.2s;
     }
 
-    .input-group input:focus,
-    .input-group select:focus {
+    .field input:focus,
+    .field select:focus {
       border-color: var(--red);
     }
 
@@ -572,223 +563,651 @@
       gap: 12px;
     }
 
-    .error-msg {
-      background: #fff0f3;
+    /* =================================================================
+       ستايل تسجيل الدخول الجديد (Neumorphism مستوحى من الصورة المرجعية)
+       ================================================================= */
+    .neu-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.9), transparent 28%),
+        radial-gradient(circle at 88% 85%, rgba(209, 217, 230, 0.85), transparent 34%),
+        var(--neu-bg);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 250;
+      overflow-y: auto;
+    }
+
+    .neu-backdrop.show {
+      display: flex;
+    }
+
+    .neu-decor-circle {
+      position: fixed;
+      border-radius: 50%;
+      background: var(--neu-bg);
+      box-shadow: 12px 12px 24px var(--neu-shadow), -12px -12px 24px var(--neu-light);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .neu-circle-1 {
+      width: 140px;
+      height: 140px;
+      top: 4%;
+      left: 6%;
+    }
+
+    .neu-circle-2 {
+      width: 170px;
+      height: 170px;
+      bottom: 5%;
+      right: 5%;
+    }
+
+    .neu-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 390px;
+      background: var(--neu-bg);
+      border-radius: 28px;
+      padding: 32px 26px 28px;
+      box-shadow: 18px 18px 36px var(--neu-shadow), -18px -18px 36px var(--neu-light);
+      text-align: center;
+      color: #1e293b;
+      max-height: 94vh;
+      overflow-y: auto;
+    }
+
+    .neu-close {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--neu-bg);
+      color: #64748b;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 5px 5px 10px var(--neu-shadow), -5px -5px 10px var(--neu-light);
+    }
+
+    .neu-close:active {
+      box-shadow: inset 3px 3px 6px var(--neu-shadow), inset -3px -3px 6px var(--neu-light);
+    }
+
+    .neu-lock-badge {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--neu-bg);
+      box-shadow: 8px 8px 16px var(--neu-shadow), -8px -8px 16px var(--neu-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neu-blue);
+    }
+
+    .neu-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .neu-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 22px;
+    }
+
+    .neu-input-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .neu-input {
+      width: 100%;
+      background: var(--neu-bg);
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+      box-shadow: inset 6px 6px 12px var(--neu-shadow), inset -6px -6px 12px var(--neu-light);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .neu-input-wrap.has-eye .neu-input {
+      padding-left: 44px;
+    }
+
+    .neu-input::placeholder {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .neu-input:focus {
+      box-shadow: inset 7px 7px 14px var(--neu-shadow), inset -7px -7px 14px var(--neu-light), 0 0 0 2px rgba(37, 99, 235, 0.22);
+    }
+
+    .neu-eye-btn {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .neu-eye-btn:hover {
+      color: var(--neu-blue);
+    }
+
+    .neu-options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+      flex-wrap: wrap;
+    }
+
+    .neu-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .neu-check input {
+      accent-color: var(--neu-blue);
+      cursor: pointer;
+    }
+
+    .neu-link-action {
+      background: none;
+      border: none;
+      color: var(--neu-blue);
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .neu-link-action:hover {
+      text-decoration: underline;
+    }
+
+    .neu-submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      background: var(--neu-bg);
+      color: var(--neu-blue);
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 7px 7px 15px var(--neu-shadow), -7px -7px 15px var(--neu-light);
+      transition: all 0.18s ease;
+    }
+
+    .neu-submit-btn:hover {
+      color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .neu-submit-btn:active {
+      box-shadow: inset 5px 5px 10px var(--neu-shadow), inset -5px -5px 10px var(--neu-light);
+      transform: translateY(0);
+    }
+
+    .neu-footer-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .neu-plus-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--neu-bg);
+      color: var(--neu-blue);
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 5px 5px 10px var(--neu-shadow), -5px -5px 10px var(--neu-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .neu-plus-circle:active {
+      box-shadow: inset 3px 3px 6px var(--neu-shadow), inset -3px -3px 6px var(--neu-light);
+    }
+
+    .neu-error {
+      background: rgba(228, 0, 43, 0.09);
       color: var(--red);
-      border: 1px solid #ffccd5;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
       font-weight: 800;
       margin-bottom: 14px;
       display: none;
     }
 
-    @media (max-width: 640px) {
+    /* تحسين تصميم الهاتف */
+    @media (max-width: 768px) {
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-inner {
+        justify-content: center;
+        text-align: center;
+      }
+      .brand-left {
+        justify-content: center;
+        gap: 14px;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 12px;
+      }
+      .band-head h2 {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 520px) {
       .row-2 {
         grid-template-columns: 1fr;
       }
-      .header-row {
-        justify-content: center;
+      .btn {
+        padding: 9px 16px;
+        font-size: 0.86rem;
+      }
+      .card-cover {
+        height: 150px;
+      }
+      .neu-card {
+        padding: 26px 20px 24px;
+        border-radius: 22px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- الهيدر الأبيض -->
-  <header class="top-header">
-    <div class="container header-row">
-      <div class="brand-group">
-        <a href="#" class="brand-logo">
-          <span class="brand-bars"><i></i><i></i><i></i></span>
+  <!-- الهيدر -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand-left">
+        <a href="#" class="logo">
+          <span class="logo-bars"><i></i><i></i><i></i></span>
           <span>SkillHub</span>
         </a>
-        <nav class="main-nav">
-          <a href="#servicesSection">الخدمات</a>
-          <a href="#jobsSection">التوظيف</a>
-          <button type="button" class="nav-link-btn" onclick="requireAuthThen(() => openModal('serviceModal'))">+ أضف خدمة</button>
-          <button type="button" class="nav-link-btn" onclick="requireAuthThen(() => openModal('jobModal'))">التوظيف +</button>
+        <nav class="nav-links">
+          <a href="#servicesBand">الخدمات</a>
+          <a href="#jobsBand">التوظيف</a>
+          <button type="button" class="nav-btn" onclick="requireAuth(() => openModal('serviceModal'))">+ أضف خدمة</button>
+          <button type="button" class="nav-btn" onclick="requireAuth(() => openModal('jobModal'))">التوظيف +</button>
         </nav>
       </div>
-
-      <div class="header-right" id="headerAuthArea"></div>
+      <div class="header-actions" id="authHeaderBox"></div>
     </div>
   </header>
 
-  <!-- الشريط الأسود التفاعلي -->
-  <div class="black-strip">
-    <div class="container black-strip-inner">
-      <span>تصفح أو أضف مباشرة:</span>
-      <div class="seg-switch">
-        <button type="button" class="pill-btn active" id="btnShowServices" onclick="focusSection('servicesSection', this)">الخدمات</button>
-        <button type="button" class="pill-btn" id="btnShowJobs" onclick="focusSection('jobsSection', this)">التوظيف</button>
+  <!-- الشريط الأسود -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>العملة: الدينار الجزائري (د.ج)</span>
+      <div class="pill-group">
+        <button type="button" class="pill active" onclick="scrollToBand('servicesBand', this)">الخدمات</button>
+        <button type="button" class="pill" onclick="scrollToBand('jobsBand', this)">التوظيف</button>
       </div>
-      <button type="button" class="btn btn-red" onclick="requireAuthThen(() => openModal('jobModal'))">التوظيف +</button>
+      <button type="button" class="btn btn-red btn-sm" onclick="requireAuth(() => openModal('jobModal'))">التوظيف +</button>
     </div>
   </div>
 
-  <!-- شريط البحث -->
-  <div class="search-section">
+  <!-- البحث والفلاتر -->
+  <div class="filters-section">
     <div class="container">
-      <form class="search-bar" onsubmit="event.preventDefault(); renderAll();">
-        <input type="text" id="searchInput" placeholder="ابحث في الخدمات أو الوظائف..." oninput="renderAll()">
-        <button type="submit" class="btn btn-red">بحث</button>
-      </form>
+      <div class="filters-card">
+        <form class="search-row" onsubmit="event.preventDefault(); renderAll();">
+          <input type="text" id="searchInput" placeholder="ابحث عن خدمة أو وظيفة أو اسم..." oninput="renderAll()">
+          <button type="submit" class="btn btn-red">بحث</button>
+        </form>
+
+        <div class="filter-grid">
+          <select id="filterWilaya" onchange="renderAll()">
+            <option value="">كل الولايات</option>
+          </select>
+
+          <select id="filterCategory" onchange="renderAll()">
+            <option value="">كل التصنيفات / أنواع العمل</option>
+            <option value="تقني">تقني</option>
+            <option value="بناء">بناء</option>
+            <option value="تصميم">تصميم</option>
+            <option value="برمجة">برمجة</option>
+            <option value="خدمات عامة">خدمات عامة</option>
+          </select>
+
+          <input type="number" id="filterMaxPrice" min="0" placeholder="أقصى سعر / أجرة (د.ج)" oninput="renderAll()">
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- قسم الخدمات -->
-  <section class="dark-band" id="servicesSection">
+  <section class="dark-band" id="servicesBand">
     <div class="container">
-      <div class="band-top">
+      <div class="band-head">
         <h2>الخدمات</h2>
-        <button type="button" class="btn btn-red" onclick="requireAuthThen(() => openModal('serviceModal'))">+ إضافة خدمة</button>
+        <button type="button" class="btn btn-red" onclick="requireAuth(() => openModal('serviceModal'))">+ أضف خدمة</button>
       </div>
       <div class="cards-grid" id="servicesGrid"></div>
     </div>
   </section>
 
   <!-- قسم التوظيف -->
-  <section class="dark-band" id="jobsSection">
+  <section class="dark-band" id="jobsBand">
     <div class="container">
-      <div class="band-top">
+      <div class="band-head">
         <h2>التوظيف</h2>
-        <button type="button" class="btn btn-red" onclick="requireAuthThen(() => openModal('jobModal'))">التوظيف +</button>
+        <button type="button" class="btn btn-red" onclick="requireAuth(() => openModal('jobModal'))">التوظيف +</button>
       </div>
       <div class="cards-grid" id="jobsGrid"></div>
     </div>
   </section>
 
-  <!-- الفوتر الداكن -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>SkillHub</h4>
-          <ul>
-            <li><a href="#servicesSection">الخدمات</a></li>
-            <li><a href="#jobsSection">التوظيف</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>الإضافة السريعة</h4>
-          <ul>
-            <li><a href="#" onclick="requireAuthThen(() => openModal('serviceModal')); return false;">أضف خدمة</a></li>
-            <li><a href="#" onclick="requireAuthThen(() => openModal('jobModal')); return false;">التوظيف</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>العملة المعتمدة</h4>
-          <ul>
-            <li><a href="#servicesSection">الدينار الجزائري (د.ج)</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>SkillHub — منصة الخدمات والتوظيف</span>
-        <span>جميع المعاملات بالدينار الجزائري (د.ج)</span>
-      </div>
-    </div>
+  <footer class="footer">
+    <div class="container">SkillHub — جميع الأسعار بالدينار الجزائري (د.ج)</div>
   </footer>
 
-  <!-- نافذة تسجيل الدخول الإجباري بالاسم والكود -->
-  <div class="modal-overlay" id="forceLoginModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>تسجيل الدخول الإجباري</h3>
+  <!-- نافذة تسجيل الدخول / إنشاء حساب بستايل النيومورفيزم -->
+  <div class="neu-backdrop" id="authModal">
+    <div class="neu-decor-circle neu-circle-1"></div>
+    <div class="neu-decor-circle neu-circle-2"></div>
+
+    <div class="neu-card">
+      <button type="button" class="neu-close" onclick="closeModal('authModal')" title="إغلاق">&times;</button>
+
+      <div class="neu-lock-badge">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9V7z"/>
+        </svg>
       </div>
-      <p style="color: var(--muted); font-size: 0.92rem; font-weight: 700; margin-bottom: 16px;">
-        للدخول إلى المنصة أو إضافة خدمات ووظائف، أدخل <strong>اسمك</strong> و<strong>الكود</strong> الخاص بك:
-      </p>
-      <div class="error-msg" id="modalLoginError"></div>
-      <form onsubmit="handleForceLogin(event)">
-        <div class="input-group">
-          <label for="forceName">الاسم</label>
-          <input type="text" id="forceName" required placeholder="اكتب اسمك هنا">
+
+      <h3 class="neu-title" id="authModalTitle">مرحباً بك</h3>
+      <p class="neu-subtitle" id="authModalSubtitle">سجل دخولك لمتابعة رحلتك في SkillHub</p>
+
+      <div class="neu-error" id="authErr"></div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div class="neu-input-wrap" id="registerNameField" style="display: none;">
+          <input type="text" class="neu-input" id="authName" placeholder="الاسم الكامل">
         </div>
-        <div class="input-group">
-          <label for="forceCode">الكود</label>
-          <input type="password" id="forceCode" required placeholder="اكتب كود الدخول">
+
+        <div class="neu-input-wrap">
+          <input type="email" class="neu-input" id="authEmail" required placeholder="البريد الإلكتروني">
         </div>
-        <button type="submit" class="btn btn-red" style="width: 100%; font-size: 1rem;">دخول إلى المنصة</button>
+
+        <div class="neu-input-wrap has-eye">
+          <input type="password" class="neu-input" id="authPassword" minlength="6" required placeholder="كلمة المرور">
+          <button type="button" class="neu-eye-btn" onclick="togglePassVisibility('authPassword')" title="إظهار / إخفاء كلمة المرور">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="neu-input-wrap has-eye" id="registerConfirmField" style="display: none;">
+          <input type="password" class="neu-input" id="authConfirmPassword" minlength="6" placeholder="تأكيد كلمة المرور">
+          <button type="button" class="neu-eye-btn" onclick="togglePassVisibility('authConfirmPassword')" title="إظهار / إخفاء كلمة المرور">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="neu-options-row">
+          <label class="neu-check">
+            <input type="checkbox" id="rememberMeCheck" checked>
+            <span>تذكرني</span>
+          </label>
+          <button type="button" class="neu-link-action" onclick="handleResetHint()">نسيت كلمة المرور؟</button>
+        </div>
+
+        <button type="submit" class="neu-submit-btn" id="authSubmitBtn">تسجيل الدخول</button>
+      </form>
+
+      <div class="neu-footer-row">
+        <span id="authSwitchText">ليس لديك حساب؟</span>
+        <button type="button" class="neu-plus-circle" id="authSwitchPlusBtn" onclick="toggleAuthMode()" title="تبديل بين الدخول وحساب جديد">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة خدمة -->
+  <div class="modal" id="serviceModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>إضافة خدمة</h3>
+        <button type="button" class="close-btn" onclick="closeModal('serviceModal')">&times;</button>
+      </div>
+      <form onsubmit="handleAddService(event)">
+        <div class="field">
+          <label for="srvTitle">عنوان الخدمة</label>
+          <input type="text" id="srvTitle" required placeholder="مثال: برمجة موقع أو تصميم شعار">
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="srvCategory">التصنيف</label>
+            <select id="srvCategory" required>
+              <option value="برمجة">برمجة</option>
+              <option value="تصميم">تصميم</option>
+              <option value="تقني">تقني</option>
+              <option value="بناء">بناء</option>
+              <option value="خدمات عامة">خدمات عامة</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="srvWilaya">الولاية</label>
+            <select id="srvWilaya" required></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="srvPrice">السعر (د.ج)</label>
+          <input type="number" id="srvPrice" min="0" required placeholder="مثال: 3000">
+        </div>
+
+        <div class="field">
+          <label for="srvImgFile">صورة للخدمة (اختياري - ملف أو رابط)</label>
+          <input type="file" id="srvImgFile" accept="image/*">
+          <input type="url" id="srvImgUrl" placeholder="أو رابط صورة https://..." style="margin-top: 8px;">
+        </div>
+
+        <button type="submit" class="btn btn-red" style="width: 100%;">نشر الخدمة</button>
       </form>
     </div>
   </div>
 
-  <!-- نافذة التوظيف -->
-  <div class="modal-overlay" id="jobModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>إضافة عرض توظيف</h3>
+  <!-- نافذة إضافة وظيفة -->
+  <div class="modal" id="jobModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>إضافة وظيفة</h3>
         <button type="button" class="close-btn" onclick="closeModal('jobModal')">&times;</button>
       </div>
       <form onsubmit="handleAddJob(event)">
-        <div class="input-group">
-          <label for="jobOwner">اسمك</label>
-          <input type="text" id="jobOwner" required placeholder="اكتب اسمك">
-        </div>
-
-        <div class="input-group">
-          <label for="jobImgFile">صورة لموقع العمل (ملف صورة أو رابط)</label>
-          <input type="file" id="jobImgFile" accept="image/*">
-          <input type="url" id="jobImgUrl" placeholder="أو ضع رابط صورة لموقع العمل https://..." style="margin-top: 8px;">
-        </div>
-
-        <div class="input-group">
-          <label for="jobSocial">حساب تيك توك أو فيسبوك أو إنستغرام</label>
-          <input type="text" id="jobSocial" required placeholder="مثال: @username أو رابط الحساب">
+        <div class="field">
+          <label for="jobTitle">عنوان الوظيفة</label>
+          <input type="text" id="jobTitle" required placeholder="مثال: فني صيانة أو عامل بناء">
         </div>
 
         <div class="row-2">
-          <div class="input-group">
-            <label for="jobPay">الأجرة (اختياري - د.ج)</label>
-            <input type="number" id="jobPay" min="0" placeholder="اختياري">
+          <div class="field">
+            <label for="jobCategory">نوع العمل</label>
+            <select id="jobCategory" required>
+              <option value="تقني">تقني</option>
+              <option value="بناء">بناء</option>
+              <option value="تصميم">تصميم</option>
+              <option value="برمجة">برمجة</option>
+              <option value="خدمات عامة">خدمات عامة</option>
+            </select>
           </div>
-          <div class="input-group">
-            <label for="jobPayType">في الساعة أو في اليوم</label>
-            <select id="jobPayType">
+
+          <div class="field">
+            <label for="jobWilaya">الولاية</label>
+            <select id="jobWilaya" required></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="jobImgFile">صورة لموقع العمل (اختياري - ملف أو رابط)</label>
+          <input type="file" id="jobImgFile" accept="image/*">
+          <input type="url" id="jobImgUrl" placeholder="أو رابط صورة https://..." style="margin-top: 8px;">
+        </div>
+
+        <div class="field">
+          <label for="jobSocial">حساب تيك توك أو فيسبوك أو إنستغرام</label>
+          <input type="text" id="jobSocial" required placeholder="مثال: @account أو رابط الحساب">
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="jobWage">الأجرة (اختياري - د.ج)</label>
+            <input type="number" id="jobWage" min="0" placeholder="اختياري">
+          </div>
+
+          <div class="field">
+            <label for="jobWageUnit">في الساعة أو في اليوم</label>
+            <select id="jobWageUnit">
               <option value="day">في اليوم (د.ج / يوم)</option>
               <option value="hour">في الساعة (د.ج / ساعة)</option>
             </select>
           </div>
         </div>
 
-        <button type="submit" class="btn btn-red" style="width: 100%;">نشر الوظيفة الآن</button>
+        <button type="submit" class="btn btn-red" style="width: 100%;">نشر الوظيفة</button>
       </form>
     </div>
   </div>
 
-  <!-- نافذة إضافة خدمة -->
-  <div class="modal-overlay" id="serviceModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>إضافة خدمة جديدة</h3>
-        <button type="button" class="close-btn" onclick="closeModal('serviceModal')">&times;</button>
+  <!-- نافذة التقييم -->
+  <div class="modal" id="rateModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>تقييم المستخدم</h3>
+        <button type="button" class="close-btn" onclick="closeModal('rateModal')">&times;</button>
       </div>
-      <form onsubmit="handleAddService(event)">
-        <div class="input-group">
-          <label for="srvOwner">اسمك</label>
-          <input type="text" id="srvOwner" required placeholder="اكتب اسمك">
+      <form onsubmit="handleSubmitRating(event)">
+        <input type="hidden" id="rateTargetType">
+        <input type="hidden" id="rateTargetId">
+        <div class="field">
+          <label for="rateStars">التقييم (من 1 إلى 5)</label>
+          <select id="rateStars" required>
+            <option value="5">★★★★★ (5 / 5)</option>
+            <option value="4">★★★★☆ (4 / 5)</option>
+            <option value="3">★★★☆☆ (3 / 5)</option>
+            <option value="2">★★☆☆☆ (2 / 5)</option>
+            <option value="1">★☆☆☆☆ (1 / 5)</option>
+          </select>
         </div>
-        <div class="input-group">
-          <label for="srvTitle">عنوان الخدمة</label>
-          <input type="text" id="srvTitle" required placeholder="اكتب الخدمة التي تقدمها">
-        </div>
-        <div class="input-group">
-          <label for="srvPrice">السعر (د.ج)</label>
-          <input type="number" id="srvPrice" min="0" required placeholder="مثال: 2500">
-        </div>
-        <button type="submit" class="btn btn-red" style="width: 100%;">نشر الخدمة الآن</button>
+        <button type="submit" class="btn btn-red" style="width: 100%;">حفظ التقييم</button>
       </form>
     </div>
   </div>
 
   <script>
-    // تهيئة التخزين المحلي خالياً تماماً
+    const WILAYAS = [
+      'أدرار','الشلف','الأغواط','أم البواقي','باتنة','بجاية','بسكرة','بشار','البليدة','البويرة',
+      'تمنراست','تبسة','تلمسان','تيارت','تيزي وزو','الجزائر','الجلفة','جيجل','سطيف','سعيدة',
+      'سكيكدة','سيدي بلعباس','عنابة','قالمة','قسنطينة','المدية','مستغانم','المسيلة','معسكر','ورقلة',
+      'وهران','البيض','إليزي','برج بوعريريج','بومرداس','الطارف','تندوف','تيسمسيلت','الوادي','خنشلة',
+      'سوق أهراس','تيبازة','ميلة','عين الدفلى','النعامة','عين تموشنت','غرداية','غليزان','تيميمون',
+      'برج باجي مختار','أولاد جلال','بني عباس','إن صالح','إن قزام','تقرت','جانت','المغير','المنيعة'
+    ];
+
+    function populateWilayas() {
+      const filterSel = document.getElementById('filterWilaya');
+      const srvSel = document.getElementById('srvWilaya');
+      const jobSel = document.getElementById('jobWilaya');
+
+      WILAYAS.forEach(w => {
+        filterSel.add(new Option(w, w));
+        srvSel.add(new Option(w, w));
+        jobSel.add(new Option(w, w));
+      });
+    }
+
+    function getDefaultCover(category) {
+      const palette = {
+        'برمجة': { c1: '#e4002b', c2: '#18181b', label: 'DEV & CODE' },
+        'تصميم': { c1: '#be123c', c2: '#27272a', label: 'DESIGN STUDIO' },
+        'تقني': { c1: '#dc2626', c2: '#1f2937', label: 'TECH & SUPPORT' },
+        'بناء': { c1: '#b91c1c', c2: '#292524', label: 'CONSTRUCTION' },
+        'خدمات عامة': { c1: '#e4002b', c2: '#232326', label: 'SKILLHUB DZ' }
+      };
+      const p = palette[category] || palette['خدمات عامة'];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${p.c2}"/>
+            <stop offset="100%" stop-color="${p.c1}"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="340" fill="url(#g)"/>
+        <circle cx="510" cy="70" r="110" fill="rgba(255,255,255,0.06)"/>
+        <rect x="42" y="230" width="8" height="58" rx="4" fill="#ffffff"/>
+        <rect x="58" y="216" width="8" height="72" rx="4" fill="#ffccd5"/>
+        <rect x="74" y="242" width="8" height="46" rx="4" fill="#ffffff"/>
+        <text x="98" y="268" fill="#ffffff" font-family="Cairo, sans-serif" font-size="28" font-weight="900">${p.label}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
     if (!localStorage.getItem('skillhub_users')) localStorage.setItem('skillhub_users', JSON.stringify([]));
     if (!localStorage.getItem('skillhub_services')) localStorage.setItem('skillhub_services', JSON.stringify([]));
     if (!localStorage.getItem('skillhub_jobs')) localStorage.setItem('skillhub_jobs', JSON.stringify([]));
+
+    let authMode = 'login';
 
     function esc(v) {
       return String(v || '')
@@ -798,204 +1217,409 @@
         .replace(/"/g, '&quot;');
     }
 
-    function getCurrentUser() {
-      return JSON.parse(localStorage.getItem('skillhub_currentUser'));
+    async function hashPassword(password) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(password);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    function enforceMandatoryLogin() {
-      const user = getCurrentUser();
-      const authArea = document.getElementById('headerAuthArea');
-      if (!user || !user.name || !user.code) {
-        authArea.innerHTML = `<button type="button" class="btn btn-red" onclick="document.getElementById('forceLoginModal').classList.add('active')">تسجيل الدخول</button>`;
-        document.getElementById('forceLoginModal').classList.add('active');
-        return false;
-      }
-
-      document.getElementById('forceLoginModal').classList.remove('active');
-      authArea.innerHTML = `
-        <span class="user-badge">● ${esc(user.name)}</span>
-        <button type="button" class="btn btn-outline" onclick="logoutUser()">خروج</button>
-      `;
-      return true;
+    function getSessionUser() {
+      return JSON.parse(localStorage.getItem('skillhub_session')) || JSON.parse(sessionStorage.getItem('skillhub_session'));
     }
 
-    function requireAuthThen(callback) {
-      if (!enforceMandatoryLogin()) return;
-      const user = getCurrentUser();
-      const jobOwner = document.getElementById('jobOwner');
-      const srvOwner = document.getElementById('srvOwner');
-      if (jobOwner && !jobOwner.value) jobOwner.value = user.name;
-      if (srvOwner && !srvOwner.value) srvOwner.value = user.name;
-      callback();
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('authErr').style.display = 'none';
+      const isReg = mode === 'register';
+      document.getElementById('authModalTitle').textContent = isReg ? 'حساب جديد' : 'مرحباً بك';
+      document.getElementById('authModalSubtitle').textContent = isReg
+        ? 'أنشئ حسابك الجديد للبدء في SkillHub'
+        : 'سجل دخولك لمتابعة رحلتك في SkillHub';
+      document.getElementById('authSubmitBtn').textContent = isReg ? 'إنشاء الحساب' : 'تسجيل الدخول';
+      document.getElementById('registerNameField').style.display = isReg ? 'block' : 'none';
+      document.getElementById('registerConfirmField').style.display = isReg ? 'block' : 'none';
+      document.getElementById('authSwitchText').textContent = isReg ? 'لديك حساب بالفعل؟' : 'ليس لديك حساب؟';
+      document.getElementById('authName').required = isReg;
+      document.getElementById('authConfirmPassword').required = isReg;
     }
 
-    function handleForceLogin(e) {
-      e.preventDefault();
-      const name = document.getElementById('forceName').value.trim();
-      const code = document.getElementById('forceCode').value.trim();
-      const errEl = document.getElementById('modalLoginError');
-
-      if (!name || !code) {
-        errEl.textContent = 'الاسم والكود مطلوبان للدخول.';
-        errEl.style.display = 'block';
-        return;
-      }
-
-      const users = JSON.parse(localStorage.getItem('skillhub_users')) || [];
-      const found = users.find(u => u.name.toLowerCase() === name.toLowerCase());
-
-      if (found) {
-        if (found.code !== code) {
-          errEl.textContent = 'الكود غير صحيح لهذا الاسم.';
-          errEl.style.display = 'block';
-          return;
-        }
-        localStorage.setItem('skillhub_currentUser', JSON.stringify(found));
-      } else {
-        const created = { id: 'u_' + Date.now(), name, code };
-        users.push(created);
-        localStorage.setItem('skillhub_users', JSON.stringify(users));
-        localStorage.setItem('skillhub_currentUser', JSON.stringify(created));
-      }
-
-      errEl.style.display = 'none';
-      enforceMandatoryLogin();
+    function toggleAuthMode() {
+      setAuthMode(authMode === 'login' ? 'register' : 'login');
     }
 
-    function logoutUser() {
-      localStorage.removeItem('skillhub_currentUser');
-      enforceMandatoryLogin();
+    function togglePassVisibility(inputId) {
+      const inp = document.getElementById(inputId);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleResetHint() {
+      const errBox = document.getElementById('authErr');
+      errBox.textContent = 'في النسخة المحلية، إذا نسيت كلمة المرور يمكنك إنشاء حساب جديد ببريد آخر أو مسح البيانات من المتصفح.';
+      errBox.style.display = 'block';
     }
 
     function openModal(id) {
-      document.getElementById(id).classList.add('active');
+      if (id === 'authModal') {
+        const rememberedEmail = localStorage.getItem('skillhub_remembered_email');
+        if (rememberedEmail && !document.getElementById('authEmail').value) {
+          document.getElementById('authEmail').value = rememberedEmail;
+        }
+        document.getElementById('authModal').classList.add('show');
+        return;
+      }
+      document.getElementById(id).classList.add('show');
     }
 
     function closeModal(id) {
-      document.getElementById(id).classList.remove('active');
+      if (id === 'authModal') {
+        document.getElementById('authModal').classList.remove('show');
+        return;
+      }
+      document.getElementById(id).classList.remove('show');
     }
 
-    function focusSection(sectionId, btn) {
-      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+    function requireAuth(actionFn) {
+      const session = getSessionUser();
+      if (!session || !session.email) {
+        setAuthMode('login');
+        openModal('authModal');
+        return;
+      }
+      actionFn();
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('authErr');
+      errBox.style.display = 'none';
+
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const password = document.getElementById('authPassword').value;
+      const rememberMe = document.getElementById('rememberMeCheck').checked;
+      const users = JSON.parse(localStorage.getItem('skillhub_users')) || [];
+      const passHash = await hashPassword(password);
+
+      if (rememberMe) {
+        localStorage.setItem('skillhub_remembered_email', email);
+      } else {
+        localStorage.removeItem('skillhub_remembered_email');
+      }
+
+      if (authMode === 'register') {
+        const name = document.getElementById('authName').value.trim();
+        const confirmPass = document.getElementById('authConfirmPassword').value;
+
+        if (!name) {
+          errBox.textContent = 'يرجى إدخال الاسم الكامل.';
+          errBox.style.display = 'block';
+          return;
+        }
+        if (password !== confirmPass) {
+          errBox.textContent = 'كلمتا المرور غير متطابقتين.';
+          errBox.style.display = 'block';
+          return;
+        }
+        if (users.some(u => u.email === email)) {
+          errBox.textContent = 'هذا البريد الإلكتروني مسجل مسبقاً.';
+          errBox.style.display = 'block';
+          return;
+        }
+
+        const newUser = {
+          id: 'u_' + Date.now(),
+          name,
+          email,
+          passHash,
+          createdAt: Date.now()
+        };
+        users.push(newUser);
+        localStorage.setItem('skillhub_users', JSON.stringify(users));
+
+        const payload = JSON.stringify({ id: newUser.id, name: newUser.name, email: newUser.email });
+        if (rememberMe) localStorage.setItem('skillhub_session', payload);
+        else sessionStorage.setItem('skillhub_session', payload);
+
+        document.getElementById('authForm').reset();
+        closeModal('authModal');
+        renderAuthHeader();
+        renderAll();
+      } else {
+        const found = users.find(u => u.email === email);
+        if (!found || found.passHash !== passHash) {
+          errBox.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+          errBox.style.display = 'block';
+          return;
+        }
+
+        const payload = JSON.stringify({ id: found.id, name: found.name, email: found.email });
+        if (rememberMe) localStorage.setItem('skillhub_session', payload);
+        else sessionStorage.setItem('skillhub_session', payload);
+
+        document.getElementById('authForm').reset();
+        closeModal('authModal');
+        renderAuthHeader();
+        renderAll();
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('skillhub_session');
+      sessionStorage.removeItem('skillhub_session');
+      renderAuthHeader();
+    }
+
+    function renderAuthHeader() {
+      const session = getSessionUser();
+      const box = document.getElementById('authHeaderBox');
+      if (session && session.name) {
+        box.innerHTML = `
+          <span class="user-chip">${esc(session.name)}</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="logoutUser()">خروج</button>
+        `;
+      } else {
+        box.innerHTML = `
+          <button type="button" class="btn btn-red btn-sm" onclick="setAuthMode('login'); openModal('authModal')">دخول / حساب</button>
+        `;
+      }
+    }
+
+    function scrollToBand(id, btn) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
     }
 
-    function saveJobItem(imgSrc) {
+    function getTrustInfo(ratings) {
+      const list = ratings || [];
+      if (!list.length) return { avgText: 'لا تقييمات', trusted: false };
+      const sum = list.reduce((acc, r) => acc + Number(r), 0);
+      const avg = (sum / list.length).toFixed(1);
+      const trusted = Number(avg) >= 4.0 && list.length >= 2;
+      return {
+        avgText: `${avg} (${list.length})`,
+        trusted
+      };
+    }
+
+    function openRateModal(type, id) {
+      requireAuth(() => {
+        document.getElementById('rateTargetType').value = type;
+        document.getElementById('rateTargetId').value = id;
+        openModal('rateModal');
+      });
+    }
+
+    function handleSubmitRating(e) {
+      e.preventDefault();
+      const type = document.getElementById('rateTargetType').value;
+      const id = document.getElementById('rateTargetId').value;
+      const stars = Number(document.getElementById('rateStars').value);
+
+      const storeKey = type === 'service' ? 'skillhub_services' : 'skillhub_jobs';
+      const items = JSON.parse(localStorage.getItem(storeKey)) || [];
+      const target = items.find(i => i.id === id);
+      if (target) {
+        target.ratings = target.ratings || [];
+        target.ratings.push(stars);
+        localStorage.setItem(storeKey, JSON.stringify(items));
+      }
+      closeModal('rateModal');
+      renderAll();
+    }
+
+    function saveServiceRecord(imgData) {
+      const session = getSessionUser();
+      const category = document.getElementById('srvCategory').value;
+      const services = JSON.parse(localStorage.getItem('skillhub_services')) || [];
+
+      services.unshift({
+        id: 'srv_' + Date.now(),
+        ownerName: session.name,
+        ownerEmail: session.email,
+        title: document.getElementById('srvTitle').value.trim(),
+        category,
+        wilaya: document.getElementById('srvWilaya').value,
+        price: Number(document.getElementById('srvPrice').value),
+        image: imgData || getDefaultCover(category),
+        ratings: []
+      });
+
+      localStorage.setItem('skillhub_services', JSON.stringify(services));
+      document.getElementById('srvTitle').value = '';
+      document.getElementById('srvPrice').value = '';
+      document.getElementById('srvImgFile').value = '';
+      document.getElementById('srvImgUrl').value = '';
+      closeModal('serviceModal');
+      renderAll();
+    }
+
+    function handleAddService(e) {
+      e.preventDefault();
+      if (!getSessionUser()) {
+        setAuthMode('login');
+        openModal('authModal');
+        return;
+      }
+      const file = document.getElementById('srvImgFile').files[0];
+      const url = document.getElementById('srvImgUrl').value.trim();
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => saveServiceRecord(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        saveServiceRecord(url);
+      }
+    }
+
+    function saveJobRecord(imgData) {
+      const session = getSessionUser();
+      const category = document.getElementById('jobCategory').value;
+      const wageRaw = document.getElementById('jobWage').value.trim();
       const jobs = JSON.parse(localStorage.getItem('skillhub_jobs')) || [];
-      const payVal = document.getElementById('jobPay').value.trim();
-      const payType = document.getElementById('jobPayType').value;
 
       jobs.unshift({
         id: 'job_' + Date.now(),
-        ownerName: document.getElementById('jobOwner').value.trim(),
-        image: imgSrc || '',
+        ownerName: session.name,
+        ownerEmail: session.email,
+        title: document.getElementById('jobTitle').value.trim(),
+        category,
+        wilaya: document.getElementById('jobWilaya').value,
+        image: imgData || getDefaultCover(category),
         social: document.getElementById('jobSocial').value.trim(),
-        pay: payVal !== '' ? Number(payVal) : null,
-        payType
+        wage: wageRaw !== '' ? Number(wageRaw) : null,
+        wageUnit: document.getElementById('jobWageUnit').value,
+        ratings: []
       });
 
       localStorage.setItem('skillhub_jobs', JSON.stringify(jobs));
+      document.getElementById('jobTitle').value = '';
+      document.getElementById('jobSocial').value = '';
+      document.getElementById('jobWage').value = '';
       document.getElementById('jobImgFile').value = '';
       document.getElementById('jobImgUrl').value = '';
-      document.getElementById('jobSocial').value = '';
-      document.getElementById('jobPay').value = '';
       closeModal('jobModal');
       renderAll();
     }
 
     function handleAddJob(e) {
       e.preventDefault();
-      if (!enforceMandatoryLogin()) return;
+      if (!getSessionUser()) {
+        setAuthMode('login');
+        openModal('authModal');
+        return;
+      }
       const file = document.getElementById('jobImgFile').files[0];
       const url = document.getElementById('jobImgUrl').value.trim();
 
       if (file) {
         const reader = new FileReader();
-        reader.onload = () => saveJobItem(reader.result);
+        reader.onload = () => saveJobRecord(reader.result);
         reader.readAsDataURL(file);
       } else {
-        saveJobItem(url);
+        saveJobRecord(url);
       }
     }
 
-    function handleAddService(e) {
-      e.preventDefault();
-      if (!enforceMandatoryLogin()) return;
-      const services = JSON.parse(localStorage.getItem('skillhub_services')) || [];
-      services.unshift({
-        id: 'srv_' + Date.now(),
-        ownerName: document.getElementById('srvOwner').value.trim(),
-        title: document.getElementById('srvTitle').value.trim(),
-        price: Number(document.getElementById('srvPrice').value)
-      });
+    function matchesFilters(item, q, wilaya, category, maxPrice, amountValue) {
+      const matchesQ = !q ||
+        (item.title && item.title.toLowerCase().includes(q)) ||
+        (item.ownerName && item.ownerName.toLowerCase().includes(q)) ||
+        (item.wilaya && item.wilaya.toLowerCase().includes(q)) ||
+        (item.social && item.social.toLowerCase().includes(q));
 
-      localStorage.setItem('skillhub_services', JSON.stringify(services));
-      document.getElementById('srvTitle').value = '';
-      document.getElementById('srvPrice').value = '';
-      closeModal('serviceModal');
-      renderAll();
+      const matchesW = !wilaya || item.wilaya === wilaya;
+      const matchesC = !category || item.category === category;
+      const matchesP = isNaN(maxPrice) || (amountValue !== null && amountValue <= maxPrice);
+
+      return matchesQ && matchesW && matchesC && matchesP;
     }
 
     function renderAll() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const wilaya = document.getElementById('filterWilaya').value;
+      const category = document.getElementById('filterCategory').value;
+      const maxPriceRaw = document.getElementById('filterMaxPrice').value.trim();
+      const maxPrice = maxPriceRaw !== '' ? Number(maxPriceRaw) : NaN;
+
       const services = JSON.parse(localStorage.getItem('skillhub_services')) || [];
       const jobs = JSON.parse(localStorage.getItem('skillhub_jobs')) || [];
 
-      const filteredServices = services.filter(s =>
-        !q || s.title.toLowerCase().includes(q) || s.ownerName.toLowerCase().includes(q)
-      );
+      const filteredServices = services.filter(s => matchesFilters(s, q, wilaya, category, maxPrice, Number(s.price)));
+      const srvGrid = document.getElementById('servicesGrid');
 
-      const servicesGrid = document.getElementById('servicesGrid');
       if (!filteredServices.length) {
-        servicesGrid.innerHTML = `<div class="empty-box">لا توجد خدمات مضافة حالياً — اضغط على "+ إضافة خدمة" لبدء الإضافة.</div>`;
+        srvGrid.innerHTML = `<div class="empty-msg">لا توجد خدمات مطابقة حالياً — اضغط على "+ أضف خدمة" لإضافة خدمة.</div>`;
       } else {
-        servicesGrid.innerHTML = filteredServices.map(s => `
-          <div class="card">
-            <div class="card-body">
-              <div>
-                <span class="card-tag">خدمة</span>
-                <h3 class="card-title">${esc(s.title)}</h3>
-                <div class="card-meta">
-                  <span>المقدم: <strong>${esc(s.ownerName)}</strong></span>
+        srvGrid.innerHTML = filteredServices.map(s => {
+          const trust = getTrustInfo(s.ratings);
+          return `
+            <div class="card">
+              <img src="${esc(s.image || getDefaultCover(s.category))}" alt="${esc(s.title)}" class="card-cover">
+              <div class="card-body">
+                <div>
+                  <div class="badges-row">
+                    <span class="cat-pill">${esc(s.category)}</span>
+                    ${trust.trusted ? `<span class="trust-pill">✓ موثوق</span>` : ''}
+                  </div>
+                  <h3 class="card-title">${esc(s.title)}</h3>
+                  <div class="card-meta">
+                    <span>المقدم: <strong>${esc(s.ownerName)}</strong></span>
+                    <span>الولاية: <strong>${esc(s.wilaya)}</strong></span>
+                  </div>
+                  <div class="rating-line">
+                    <span class="stars-display">★ ${trust.avgText}</span>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="openRateModal('service', '${s.id}')">تقييم</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="card-price">${Number(s.price).toLocaleString()} د.ج</div>
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-red" style="flex: 1;" onclick="requireAuth(() => alert('تم تسجيل طلب الخدمة'))">طلب الخدمة</button>
+                  </div>
                 </div>
               </div>
-              <div>
-                <div class="card-price">${Number(s.price).toLocaleString()} د.ج</div>
-                <button type="button" class="btn btn-red" style="width: 100%;" onclick="requireAuthThen(() => alert('تم إرسال طلبك بنجاح'))">طلب الخدمة</button>
-              </div>
             </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
-      const filteredJobs = jobs.filter(j =>
-        !q || j.ownerName.toLowerCase().includes(q) || j.social.toLowerCase().includes(q)
-      );
+      const filteredJobs = jobs.filter(j => matchesFilters(j, q, wilaya, category, maxPrice, j.wage));
+      const jobGrid = document.getElementById('jobsGrid');
 
-      const jobsGrid = document.getElementById('jobsGrid');
       if (!filteredJobs.length) {
-        jobsGrid.innerHTML = `<div class="empty-box">لا توجد عروض توظيف حالياً — اضغط على "التوظيف +" لإضافة وظيفة.</div>`;
+        jobGrid.innerHTML = `<div class="empty-msg">لا توجد وظائف مطابقة حالياً — اضغط على "التوظيف +" لإضافة عرض عمل.</div>`;
       } else {
-        jobsGrid.innerHTML = filteredJobs.map(j => {
-          const unitLabel = j.payType === 'hour' ? 'د.ج / الساعة' : 'د.ج / اليوم';
-          const wageDisplay = j.pay !== null && j.pay > 0
-            ? `${Number(j.pay).toLocaleString()} ${unitLabel}`
+        jobGrid.innerHTML = filteredJobs.map(j => {
+          const trust = getTrustInfo(j.ratings);
+          const unitLabel = j.wageUnit === 'hour' ? 'د.ج / الساعة' : 'د.ج / اليوم';
+          const wageText = j.wage !== null && j.wage > 0
+            ? `${Number(j.wage).toLocaleString()} ${unitLabel}`
             : 'الأجرة غير محددة (اختياري)';
 
           return `
             <div class="card">
-              ${j.image ? `<img src="${esc(j.image)}" alt="${esc(j.ownerName)}" class="card-img">` : ''}
+              <img src="${esc(j.image || getDefaultCover(j.category))}" alt="${esc(j.title)}" class="card-cover">
               <div class="card-body">
                 <div>
-                  <span class="card-tag">توظيف</span>
-                  <h3 class="card-title">${esc(j.ownerName)}</h3>
+                  <div class="badges-row">
+                    <span class="cat-pill">${esc(j.category)}</span>
+                    ${trust.trusted ? `<span class="trust-pill">✓ موثوق</span>` : ''}
+                  </div>
+                  <h3 class="card-title">${esc(j.title)}</h3>
                   <div class="card-meta">
-                    <span>الحساب: <strong>${esc(j.social)}</strong></span>
+                    <span>صاحب العمل: <strong>${esc(j.ownerName)}</strong></span>
+                    <span>الولاية: <strong>${esc(j.wilaya)}</strong></span>
+                    <span>حساب التواصل: <strong>${esc(j.social)}</strong></span>
+                  </div>
+                  <div class="rating-line">
+                    <span class="stars-display">★ ${trust.avgText}</span>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="openRateModal('job', '${j.id}')">تقييم</button>
                   </div>
                 </div>
                 <div>
-                  <div class="card-price">${wageDisplay}</div>
+                  <div class="card-price">${wageText}</div>
                 </div>
               </div>
             </div>
@@ -1004,7 +1628,8 @@
       }
     }
 
-    enforceMandatoryLogin();
+    populateWilayas();
+    renderAuthHeader();
     renderAll();
   </script>
 </body>
